@@ -60,8 +60,7 @@ struct default_construct
   static void test()
   {
     T1 o1;
-    o1 = 1;         // quiet warnings
-    if (o1) return; // quiet warnings
+    (void)o1; // quiet warnings
   }
 };
 
@@ -72,7 +71,7 @@ struct construct
   {
     T2 o2(1);
     T1 o1(static_cast<T1>(o2));
-    ++o1;  // quiet gcc unused variable warning
+    (void)o1;  // quiet gcc unused variable warning
   }
 };
 
@@ -83,7 +82,7 @@ struct initialize
   {
     T1 o2(2);
     T1 o1 = o2;
-    ++o1;  // quiet gcc unused variable warning
+    (void)o1;  // quiet gcc unused variable warning
   }
 };
 
@@ -96,7 +95,7 @@ struct assign
     o2 = 1;
     T1 o1;
     o1 = o2;
-    if (o1) return; // quiet warnings
+    (void)o1; // quiet warnings
   }
 };
 
@@ -152,7 +151,7 @@ struct op_plus
 
     o1 += o2;
 
-    if (o3) return; // quiet warnings
+    (void)o3; // quiet warnings
   }
 };
 
@@ -169,7 +168,7 @@ struct op_star
 
     o1 *= o2;
 
-    if (o3) return; // quiet warnings
+    (void)o3; // quiet warnings
   }
 };
 
