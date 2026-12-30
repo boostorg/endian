@@ -442,7 +442,8 @@ T endian_load( unsigned char const * p ) noexcept;
 +
 Requires:: `sizeof(T)` must be 1, 2, 4, or 8. `N` must be between 1 and
   `sizeof(T)`, inclusive. `T` must be trivially copyable. If `N` is not
-  equal to `sizeof(T)`, `T` must be integral or `enum`.
+  equal to `sizeof(T)`, `T` must be integral or `enum`. `p` must point to
+  at least `N` readable bytes, but need not be aligned for `T`.
 
 Effects:: Reads `N` bytes starting from `p`, in forward or reverse order
   depending on whether `Order` matches the native endianness or not,
@@ -459,7 +460,8 @@ void endian_store( unsigned char * p, T const & v ) noexcept;
 +
 Requires:: `sizeof(T)` must be 1, 2, 4, or 8. `N` must be between 1 and
   `sizeof(T)`, inclusive. `T` must be trivially copyable. If `N` is not
-  equal to `sizeof(T)`, `T` must be integral or `enum`.
+  equal to `sizeof(T)`, `T` must be integral or `enum`. `p` must point to
+  at least `N` writable bytes, but need not be aligned for `T`.
 
 Effects:: Writes to `p` the `N` least significant bytes from the object
   representation of `v`, in forward or reverse order depending on whether
